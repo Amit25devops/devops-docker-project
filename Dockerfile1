@@ -1,0 +1,19 @@
+# Base Jenkins LTS image
+FROM jenkins/jenkins:lts
+
+# Switch to root to install Docker CLI
+USER root
+
+# Install Docker CLI only (no daemon)
+RUN apt-get update && \
+    apt-get install -y docker.io && \
+    rm -rf /var/lib/apt/lists/*
+    chown root:jenkins /var/run/docker.sock
+
+# Switch back to jenkins user
+USER jenkins
+
+# Set environment variable for Docker group ID
+# This will allow Jenkins user to access /var/run/docker.sock
+#ENV DOCKER_GID=1001
+

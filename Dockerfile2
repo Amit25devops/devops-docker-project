@@ -1,0 +1,15 @@
+# Base Jenkins LTS image
+FROM jenkins-docker:latest
+
+# Switch to root to change docker.sock grp
+USER root
+
+# change docker.sock grp to jenkins
+RUN chown root:jenkins /var/run/docker.sock
+
+# Switch back to jenkins user
+USER jenkins
+
+# Set environment variable for Docker group ID
+# This will allow Jenkins user to access /var/run/docker.sock
+#ENV DOCKER_GID=1001
